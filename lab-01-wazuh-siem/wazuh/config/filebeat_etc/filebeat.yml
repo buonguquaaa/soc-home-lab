@@ -1,0 +1,40 @@
+filebeat.inputs:
+  - type: log
+    paths:
+      - '/var/ossec/logs/alerts/alerts.json'
+    json.keys_under_root: true
+    json.overwrite_keys: true
+    json.add_error_key: true
+
+filebeat.config.modules:
+  path: ${path.config}/modules.d/*.yml
+  reload.enabled: false
+
+filebeat.modules:
+  - module: wazuh
+    alerts:
+      enabled: true
+    archives:
+      enabled: false
+
+setup.template.enabled: false
+setup.ilm.enabled: false
+
+output.elasticsearch:
+  hosts: ['https://wazuh.indexer:9200']
+  protocol: https
+  username: 'admin'
+  password: 'SecretPassword'
+  ssl.verification_mode: full
+  ssl.certificate_authorities: ['/etc/ssl/root-ca.pem']
+  ssl.certificate: '/etc/ssl/filebeat.pem'
+  ssl.key: '/etc/ssl/filebeat.key'
+  index: "wazuh-alerts-4.x-%{+yyyy.MM.dd}"
+
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: /var/log/filebeat
+  name: filebeat
+  keepfiles: 7
+  permissions: 0644

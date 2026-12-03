@@ -1,9 +1,24 @@
 # Wazuh App Copyright (C) 2017, Wazuh Inc. (License GPLv2)
 services:
+  # Bind-mounting MỘT FILE đơn lẻ từ Windows thẳng vào container làm filebeat từ chối chạy
+  # (quyền hiện ra là 777, và sed -i của Wazuh không ghi đè được file đang bind-mount trên
+  # Docker Desktop/Windows: "Device or resource busy"). Khắc phục: chép file vào NAMED VOLUME
+  # (lưu trữ thật trong VM Linux của Docker, không qua lớp dịch quyền NTFS) một lần duy nhất
+  # trước khi wazuh.manager khởi động.
+  filebeat-config-init:
+    image: busybox
+    volumes:
+      - filebeat_etc:/etc/filebeat
+      - ./wazuh/config/filebeat_etc/filebeat.yml:/tmp/filebeat.yml:ro
+    command: sh -c "cp /tmp/filebeat.yml /etc/filebeat/filebeat.yml && chmod 644 /etc/filebeat/filebeat.yml"
+
   wazuh.manager:
     image: wazuh/wazuh-manager:4.14.11
     hostname: wazuh.manager
     restart: unless-stopped
+    depends_on:
+      filebeat-config-init:
+        condition: service_completed_successfully
     ulimits:
       memlock:
         soft: -1
@@ -12,25 +27,30 @@ services:
         soft: 655360
         hard: 655360
     environment:
+      # KHÔNG đặt INDEXER_PASSWORD ở đây: giá trị đã ghi cứng thẳng trong filebeat.yml.
+      # Biến này còn kích hoạt bước "wazuh-keystore" (module vulnerability-detection) trong
+      # script 2-manager của image — bước đó gọi openssl, mà bản openssl trong image
+      # wazuh/wazuh-manager:4.14.11 đang bị lỗi đóng gói (file 0 byte, "exec format error"),
+      # khiến cont-init.d thất bại và toàn bộ daemon Wazuh không khởi động được.
       - INDEXER_URL="https://wazuh.indexer:9200"
       - INDEXER_USERNAME=admin
-      - INDEXER_PASSWORD=SecretPassword
       - FILEBEAT_SSL_VERIFICATION_MODE=full
       - SSL_CERTIFICATE_AUTHORITIES=/etc/ssl/root-ca.pem
       - SSL_CERTIFICATE=/etc/ssl/filebeat.pem
       - SSL_KEY=/etc/ssl/filebeat.key
       - API_USERNAME=wazuh-wui
       - API_PASSWORD=MyS3cr37P450r.*-
+    # CHỈ mount volume cho /var/ossec/logs (thư mục rỗng khi tạo mới, không cần file có sẵn).
+    # Trên máy này, Docker Desktop KHÔNG tự chép nội dung có sẵn của image vào named volume
+    # khi mount lần đầu (hành vi chuẩn của Docker nhưng không xảy ra ở đây) — mount named
+    # volume đè lên /var/ossec/etc, /queue, /integrations... làm mất sạch file gốc image
+    # cần (internal_options.conf, decoders, rules mặc định...), khiến mọi daemon Wazuh lỗi
+    # "No such file or directory" và không khởi động được. Để các thư mục đó dùng thẳng
+    # filesystem của chính image (đổi lại: mất khả năng giữ state qua lần restart, chấp nhận
+    # được cho lab) — ossec.conf/rules riêng của lab vẫn được 0-wazuh-init chép đè mỗi lần
+    # khởi động từ /wazuh-config-mount bên dưới, không phụ thuộc volume này.
     volumes:
-      - wazuh_api_configuration:/var/ossec/api/configuration
-      - wazuh_etc:/var/ossec/etc
       - wazuh_logs:/var/ossec/logs
-      - wazuh_queue:/var/ossec/queue
-      - wazuh_var_multigroups:/var/ossec/var/multigroups
-      - wazuh_integrations:/var/ossec/integrations
-      - wazuh_active_response:/var/ossec/active-response/bin
-      - wazuh_agentless:/var/ossec/agentless
-      - wazuh_wodles:/var/ossec/wodles
       - filebeat_etc:/etc/filebeat
       - filebeat_var:/var/lib/filebeat
       - ./wazuh/config/wazuh_indexer_ssl_certs/root-ca-manager.pem:/etc/ssl/root-ca.pem
@@ -113,15 +133,7 @@ services:
     command: ["sleep", "infinity"]
 
 volumes:
-  wazuh_api_configuration:
-  wazuh_etc:
   wazuh_logs:
-  wazuh_queue:
-  wazuh_var_multigroups:
-  wazuh_integrations:
-  wazuh_active_response:
-  wazuh_agentless:
-  wazuh_wodles:
   filebeat_etc:
   filebeat_var:
   wazuh-indexer-data:
