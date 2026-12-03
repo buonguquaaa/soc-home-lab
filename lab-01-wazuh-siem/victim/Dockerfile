@@ -1,6 +1,6 @@
 # web01 — Ubuntu server with SSH + nginx, monitored by a Wazuh agent
 FROM ubuntu:24.04
-ARG WAZUH_AGENT_VERSION=4.14.11-1
+ARG WAZUH_AGENT_VERSION=4.9.2-1
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
         openssh-server rsyslog nginx sudo iptables curl gnupg ca-certificates procps cron tcpdump \
