@@ -1,0 +1,23 @@
+title: Dấu hiệu khai thác Log4Shell (CVE-2021-44228)
+id: 0c4e1d8b-9a2f-4c57-8d1e-6f3b2a9c7d42
+status: experimental
+description: Chuỗi JNDI (thô hoặc mã hoá URL) trong request web.
+author: buonguquaaa
+date: 2026-12-04
+references:
+    - https://nvd.nist.gov/vuln/detail/CVE-2021-44228
+logsource:
+    category: webserver
+detection:
+    keywords:
+        - '${jndi:'
+        - '%24%7Bjndi'
+        - '$%7Bjndi'
+    condition: keywords
+falsepositives:
+    - Công cụ quét lỗ hổng nội bộ được phép
+level: critical
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - cve.2021-44228

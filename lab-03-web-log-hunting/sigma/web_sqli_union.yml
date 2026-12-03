@@ -1,0 +1,22 @@
+title: SQL Injection kiểu UNION SELECT trong URL
+id: 7f1c6a52-3d0e-4f6b-9a43-1b9a0c2f5e11
+status: experimental
+description: Phát hiện từ khoá UNION SELECT trong đường dẫn của request web.
+author: buonguquaaa
+date: 2026-12-04
+references:
+    - https://owasp.org/www-community/attacks/SQL_Injection
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-uri-query|contains|all:
+            - 'union'
+            - 'select'
+    condition: selection
+falsepositives:
+    - Trang tìm kiếm mà người dùng gõ hai từ này
+level: high
+tags:
+    - attack.initial-access
+    - attack.t1190

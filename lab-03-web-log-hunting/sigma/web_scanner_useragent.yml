@@ -1,0 +1,23 @@
+title: User-Agent của công cụ quét lỗ hổng web
+id: 5b8d2f10-6c4a-4e9d-b7a1-8e0f3c1d9a63
+status: experimental
+description: Request mang User-Agent mặc định của Nikto, sqlmap, gobuster, ffuf, Nuclei.
+author: buonguquaaa
+date: 2026-12-04
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-user-agent|contains:
+            - 'Nikto'
+            - 'sqlmap'
+            - 'gobuster'
+            - 'Fuzz Faster U Fool'
+            - 'Nuclei'
+    condition: selection
+falsepositives:
+    - Đợt kiểm thử bảo mật đã được phê duyệt
+level: medium
+tags:
+    - attack.reconnaissance
+    - attack.t1595.002

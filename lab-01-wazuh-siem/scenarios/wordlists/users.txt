@@ -1,0 +1,10 @@
+root
+admin
+ubuntu
+test
+oracle
+postgres
+guest
+user
+deploy
+ftp

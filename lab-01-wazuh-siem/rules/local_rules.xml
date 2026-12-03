@@ -1,0 +1,65 @@
+<!--
+  Custom detection rules for the lab (IDs 100100-100199).
+  Each rule maps to MITRE ATT&CK so the dashboard's MITRE view groups them by tactic.
+-->
+<group name="local,lab,">
+
+  <!-- 1) Brute force that WORKED: a successful SSH login from an IP that just failed passwords -->
+  <rule id="100100" level="13" timeframe="300">
+    <if_sid>5715</if_sid>
+    <if_matched_sid>5760</if_matched_sid>
+    <same_srcip />
+    <description>LAB: SSH login succeeded from $(srcip) right after failed passwords - possible account compromise</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,account_compromise,</group>
+  </rule>
+
+  <!-- 2) A user was added to the sudo group (privilege escalation / persistence) -->
+  <rule id="100120" level="12">
+    <program_name>usermod|gpasswd</program_name>
+    <match>to group 'sudo'|to shadow group 'sudo'|to group sudo</match>
+    <description>LAB: account added to the sudo group - possible backdoor admin</description>
+    <mitre>
+      <id>T1098</id>
+      <id>T1136.001</id>
+    </mitre>
+    <group>privilege_escalation,</group>
+  </rule>
+
+  <!-- 3) Persistence through cron (FIM real-time on /etc/cron.d) -->
+  <rule id="100130" level="12">
+    <if_sid>550,554</if_sid>
+    <field name="file">^/etc/cron</field>
+    <description>LAB: cron job created or modified ($(file)) - possible persistence</description>
+    <mitre>
+      <id>T1053.003</id>
+    </mitre>
+    <group>persistence,</group>
+  </rule>
+
+  <!-- 4) New script file in the web root (web shell) -->
+  <rule id="100131" level="13">
+    <if_sid>554</if_sid>
+    <field name="file">^/var/www/\S+\.(php|jsp|aspx|phtml)$</field>
+    <description>LAB: new server-side script in web root ($(file)) - possible web shell</description>
+    <mitre>
+      <id>T1505.003</id>
+    </mitre>
+    <group>persistence,web_shell,</group>
+  </rule>
+
+  <!-- 5) Log4Shell (CVE-2021-44228) probe in an HTTP request -->
+  <rule id="100140" level="12">
+    <if_sid>31100</if_sid>
+    <url>${jndi:|%24%7Bjndi|%24{jndi|$%7Bjndi</url>
+    <description>LAB: Log4Shell JNDI injection attempt from $(srcip)</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web,attack,</group>
+  </rule>
+
+</group>

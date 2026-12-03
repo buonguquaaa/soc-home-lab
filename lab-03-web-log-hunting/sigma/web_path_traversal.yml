@@ -1,0 +1,26 @@
+title: Path Traversal đọc file hệ thống qua web
+id: 9e3a7c64-1f5b-4a28-a0d6-4c7e2b8f1d95
+status: experimental
+description: Chuỗi duyệt thư mục kèm file nhạy cảm của Linux trong URL.
+author: buonguquaaa
+date: 2026-12-04
+logsource:
+    category: webserver
+detection:
+    traversal:
+        cs-uri-query|contains:
+            - '../'
+            - '..%2f'
+            - '%2e%2e%2f'
+    target:
+        cs-uri-query|contains:
+            - 'etc/passwd'
+            - 'etc%2fpasswd'
+            - 'etc/shadow'
+    condition: traversal and target
+falsepositives:
+    - Hiếm
+level: high
+tags:
+    - attack.discovery
+    - attack.t1083

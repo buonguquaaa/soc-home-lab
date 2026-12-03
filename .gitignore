@@ -1,0 +1,6 @@
+# chứng chỉ/khoá sinh ra khi chạy lab — không bao giờ commit
+**/wazuh_indexer_ssl_certs/
+__pycache__/
+*.pyc
+.env
+*.log.tmp
