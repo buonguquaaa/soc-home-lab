@@ -22,6 +22,8 @@ if ! grep -q "LAB-LOCALFILES" "$CONF"; then
 XML
 fi
 touch /var/log/auth.log /var/log/syslog
+chown syslog:adm /var/log/auth.log /var/log/syslog
+chmod 640 /var/log/auth.log /var/log/syslog
 rsyslogd
 /usr/sbin/sshd
 nginx

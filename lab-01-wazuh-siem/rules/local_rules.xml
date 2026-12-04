@@ -32,7 +32,7 @@
   <!-- 3) Persistence through cron (FIM real-time on /etc/cron.d) -->
   <rule id="100130" level="12">
     <if_sid>550,554</if_sid>
-    <field name="file">^/etc/cron</field>
+    <field name="file" type="pcre2">^/etc/cron</field>
     <description>LAB: cron job created or modified ($(file)) - possible persistence</description>
     <mitre>
       <id>T1053.003</id>
