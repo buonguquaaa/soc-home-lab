@@ -1,0 +1,31 @@
+12/03/2026-21:05:07.076540  [**] [1:1000001:1] LAB RECON Quet cong TCP SYN [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 172.22.0.2:58572 -> 172.22.0.5:534
+12/03/2026-21:05:18.265685  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:46936 -> 172.22.0.5:80
+12/03/2026-21:05:18.271760  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:46948 -> 172.22.0.5:80
+12/03/2026-21:05:18.271760  [**] [1:1000008:1] LAB RECON Do file nhay cam (.env/.git) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 172.22.0.2:46948 -> 172.22.0.5:80
+12/03/2026-21:05:18.283268  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:46964 -> 172.22.0.5:80
+12/03/2026-21:05:18.288571  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:46972 -> 172.22.0.5:80
+12/03/2026-21:05:18.305618  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:46996 -> 172.22.0.5:80
+12/03/2026-21:05:18.277696  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:46958 -> 172.22.0.5:80
+12/03/2026-21:05:18.277696  [**] [1:1000008:1] LAB RECON Do file nhay cam (.env/.git) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 172.22.0.2:46958 -> 172.22.0.5:80
+12/03/2026-21:05:18.396928  [**] [1:1000006:1] LAB WEB Path Traversal /etc/passwd [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47144 -> 172.22.0.5:80
+12/03/2026-21:05:18.374667  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47110 -> 172.22.0.5:80
+12/03/2026-21:05:18.324885  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47026 -> 172.22.0.5:80
+12/03/2026-21:05:18.299281  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:46988 -> 172.22.0.5:80
+12/03/2026-21:05:18.311668  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47002 -> 172.22.0.5:80
+12/03/2026-21:05:18.293557  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:46980 -> 172.22.0.5:80
+12/03/2026-21:05:18.357557  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47094 -> 172.22.0.5:80
+12/03/2026-21:07:42.738631  [**] [1:1000002:1] LAB BRUTE-FORCE Nhieu ket noi SSH tu mot nguon [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 172.22.0.2:35560 -> 172.22.0.5:22
+12/03/2026-21:05:18.391626  [**] [1:1000005:1] LAB WEB XSS the script trong URI [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47130 -> 172.22.0.5:80
+12/03/2026-21:05:18.363965  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47100 -> 172.22.0.5:80
+12/03/2026-21:05:18.319455  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47012 -> 172.22.0.5:80
+12/03/2026-21:05:18.330083  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47032 -> 172.22.0.5:80
+12/03/2026-21:05:18.330083  [**] [1:1000008:1] LAB RECON Do file nhay cam (.env/.git) [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 172.22.0.2:47032 -> 172.22.0.5:80
+12/03/2026-21:05:18.369128  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47108 -> 172.22.0.5:80
+12/03/2026-21:05:18.335407  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47042 -> 172.22.0.5:80
+12/03/2026-21:05:18.402606  [**] [1:1000007:1] LAB EXPLOIT Log4Shell JNDI trong request [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 172.22.0.2:47160 -> 172.22.0.5:80
+12/03/2026-21:05:18.345985  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47062 -> 172.22.0.5:80
+12/03/2026-21:05:18.340685  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47052 -> 172.22.0.5:80
+12/03/2026-21:05:18.379954  [**] [1:1000004:1] LAB WEB SQL Injection UNION SELECT [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47118 -> 172.22.0.5:80
+12/03/2026-21:05:18.385648  [**] [1:1000004:1] LAB WEB SQL Injection UNION SELECT [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47122 -> 172.22.0.5:80
+12/03/2026-21:05:18.351146  [**] [1:1000001:1] LAB RECON Quet cong TCP SYN [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 172.22.0.2:47078 -> 172.22.0.5:80
+12/03/2026-21:05:18.351351  [**] [1:1000003:1] LAB SCAN User-Agent cong cu quet (Nikto) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 172.22.0.2:47078 -> 172.22.0.5:80

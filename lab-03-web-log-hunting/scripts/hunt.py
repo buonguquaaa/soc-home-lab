@@ -6,6 +6,7 @@ Chỉ dùng thư viện chuẩn của Python.
 """
 import argparse
 import re
+import sys
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -40,6 +41,7 @@ def main():
     ap.add_argument("log")
     ap.add_argument("--out", default="results/hunt_report.md")
     a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")  # console Windows (cp1258) không in được tiếng Việt
     rows = list(parse(a.log))
     if not rows:
         raise SystemExit("Không đọc được dòng nào từ log")

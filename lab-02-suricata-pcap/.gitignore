@@ -1,0 +1,4 @@
+# output thô, sinh lại được bằng scripts/run_suricata.sh
+results/eve.json
+results/stats.log
+results/suricata.log
