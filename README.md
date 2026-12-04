@@ -6,7 +6,7 @@ trình giám sát — thu log, phát hiện bằng chữ ký lẫn tương quan,
 
 | Lab | Chủ đề | Công cụ | Trạng thái |
 |---|---|---|---|
-| [01 — SIEM Wazuh](lab-01-wazuh-siem/) | SIEM đầy đủ, kịch bản tấn công nhiều bước, Active Response | Wazuh 4.14, Docker | ⚠️ Cấu hình/kịch bản xong; `wazuh.manager` chưa khởi động được do lỗi đóng gói trong image `4.14.11` — xem [TRANG_THAI_VA_DEBUG.md](lab-01-wazuh-siem/TRANG_THAI_VA_DEBUG.md) |
+| [01 — SIEM Wazuh](lab-01-wazuh-siem/) | SIEM đầy đủ, kịch bản tấn công nhiều bước, Active Response | Wazuh 4.9, Docker | ✅ Chạy đầy đủ — 5/5 luật tự viết đã nổ thật trên traffic tấn công thật (brute-force, RCE, persistence, web shell, Log4Shell) — xem [TRANG_THAI_VA_DEBUG.md](lab-01-wazuh-siem/TRANG_THAI_VA_DEBUG.md) |
 | [02 — Suricata & PCAP](lab-02-suricata-pcap/) | Viết luật IDS, phân tích file PCAP | Suricata 7, Python | ✅ |
 | [03 — Săn log & Sigma](lab-03-web-log-hunting/) | Truy vấn trên access.log, viết luật Sigma | Python thuần, Sigma | ✅ |
 | [04 — Phân tích CVE thật (N-day)](lab-04-cve-nday/) | Dựng lại 3 CVE, khai thác thật, viết + kiểm chứng rule | Docker, Suricata, Sigma | ✅ RCE thật, đã kiểm chứng |

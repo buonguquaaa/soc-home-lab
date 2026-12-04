@@ -1,0 +1,8 @@
+2026-12-04T02:04:22Z GD1 Trinh sat: quet cong va dich vu (T1046)
+2026-12-04T02:06:24Z GD2 Tan cong web: quet thu muc, SQLi, XSS, Path Traversal, Log4Shell (T1190/T1595)
+2026-12-04T02:06:30Z GD3 Do mat khau SSH (T1110.001): sai nhieu lan roi doan dung
+2026-12-04T02:11:28Z GD4 Dang nhap bang mat khau vua doan duoc (T1078)
+2026-12-04T02:11:46Z GD5 Hau xam nhap: leo thang quyen, tao tai khoan an, cai cron, tha web shell
+2026-12-04T02:11:54Z Ket thuc (all)
+2026-12-04T02:13:00Z GD5 Hau xam nhap: leo thang quyen, tao tai khoan an, cai cron, tha web shell
+2026-12-04T02:13:01Z Ket thuc (post)

@@ -13,7 +13,7 @@ services:
     command: sh -c "cp /tmp/filebeat.yml /etc/filebeat/filebeat.yml && chmod 644 /etc/filebeat/filebeat.yml"
 
   wazuh.manager:
-    image: wazuh/wazuh-manager:4.14.11
+    image: wazuh/wazuh-manager:4.9.2
     hostname: wazuh.manager
     restart: unless-stopped
     depends_on:
@@ -29,9 +29,10 @@ services:
     environment:
       # KHÔNG đặt INDEXER_PASSWORD ở đây: giá trị đã ghi cứng thẳng trong filebeat.yml.
       # Biến này còn kích hoạt bước "wazuh-keystore" (module vulnerability-detection) trong
-      # script 2-manager của image — bước đó gọi openssl, mà bản openssl trong image
-      # wazuh/wazuh-manager:4.14.11 đang bị lỗi đóng gói (file 0 byte, "exec format error"),
-      # khiến cont-init.d thất bại và toàn bộ daemon Wazuh không khởi động được.
+      # script 2-manager của image — bước đó gọi openssl. Image wazuh/wazuh-manager:4.14.11
+      # (bản ban đầu định dùng) có bản openssl bị lỗi đóng gói (file 0 byte, "exec format
+      # error"), khiến cont-init.d thất bại — đó là lý do chính chuyển sang tag 4.9.2 bên
+      # dưới (chi tiết: TRANG_THAI_VA_DEBUG.md). Giữ nguyên dòng này phòng khi quay lại 4.14.x.
       - INDEXER_URL="https://wazuh.indexer:9200"
       - INDEXER_USERNAME=admin
       - FILEBEAT_SSL_VERIFICATION_MODE=full
@@ -60,7 +61,7 @@ services:
       - ./rules/local_rules.xml:/wazuh-config-mount/etc/rules/local_rules.xml
 
   wazuh.indexer:
-    image: wazuh/wazuh-indexer:4.14.11
+    image: wazuh/wazuh-indexer:4.9.2
     hostname: wazuh.indexer
     restart: unless-stopped
     environment:
@@ -83,7 +84,7 @@ services:
       - ./wazuh/config/wazuh_indexer/internal_users.yml:/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml
 
   wazuh.dashboard:
-    image: wazuh/wazuh-dashboard:4.14.11
+    image: wazuh/wazuh-dashboard:4.9.2
     hostname: wazuh.dashboard
     restart: unless-stopped
     ports:
