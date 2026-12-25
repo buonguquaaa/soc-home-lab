@@ -71,7 +71,7 @@ Agent trên `web01` đọc 4 nguồn log và theo dõi thay đổi file:
 - Docker Desktop (trên Windows chạy bằng WSL2), máy còn trống khoảng **6 GB RAM**.
 - Git Bash nếu dùng Windows, vì các script viết cho bash.
 - Python 3 để chạy script tổng hợp.
-- Lần đầu mất khoảng 20 phút: tải image khoảng 3 GB, riêng bước dò mật khẩu chạy chừng 6 phút.
+- Lần đầu mất khoảng 20 phút: tải image khoảng 3 GB, riêng bước dò mật khẩu chạy chừng 2 đến 6 phút tuỳ máy.
 
 Mọi lệnh dưới đây chạy trong thư mục `lab-01-wazuh-siem`.
 
@@ -119,6 +119,14 @@ Cảnh báo nằm ở mục **Threat Hunting** (hoặc **Discover**, chỉ mục
 **Đợi khoảng 1 phút sau khi agent Active.** Lúc mới khởi động, FIM quét toàn bộ thư mục để lấy mốc;
 file tạo ra trong lúc quét sẽ bị tính vào mốc và không sinh cảnh báo (mình đã dính lỗi này, xem
 `GHI_CHEP_GO_LOI.md`).
+
+**Lần dựng đầu phải đợi lâu hơn.** Agent nhận cấu hình từ manager rồi tự khởi động lại, trong lúc đó
+không đọc log (có lần hơn 4 phút) nên tấn công sớm sẽ mất cảnh báo. Chạy lệnh dưới, thấy **hai** dòng
+`Started` rồi hãy tấn công:
+
+```bash
+docker compose exec victim grep "logcollector: INFO: Started" /var/ossec/logs/ossec.log
+```
 
 Chạy lần lượt, sau mỗi giai đoạn vào dashboard xem có cảnh báo gì:
 
@@ -169,7 +177,8 @@ bash scripts/active_response.sh off
 
 Khi luật dò mật khẩu 5712 hoặc 5763 nổ, Wazuh ra lệnh cho agent chạy `firewall-drop` chặn IP nguồn
 trong 10 phút. Rủi ro: nếu luật báo nhầm, chính người dùng thật bị chặn; nếu kẻ tấn công giả mạo IP,
-có thể lợi dụng để chặn người khác. Phần này mình chưa chạy lại sau khi chuyển sang Wazuh 4.9.2.
+có thể lợi dụng để chặn người khác. Đã thử trên Wazuh 4.9.2 ngày 25/12/2026: luật 5763 nổ và IP tấn công
+bị `iptables` chặn sau khoảng 11 giây, manager ghi thêm cảnh báo 651.
 
 ### Bước 7. Dọn dẹp
 
@@ -220,8 +229,9 @@ Lần chạy lại gần nhất trên một bản clone mới, làm đúng theo 
 | 100131 (web shell) | 1 |
 | 100140 (Log4Shell) | 1 |
 
-Luật 100100 nổ 7 lần vì hydra mở nhiều phiên song song, phiên nào trúng mật khẩu cũng sinh một lần
-đăng nhập thành công.
+Luật 100100 nổ 7 lần vì có 7 phiên SSH đăng nhập đúng trong 300 giây sau đợt dò: 1 phiên của hydra khi
+đoán trúng, 1 phiên đăng nhập kiểm tra, và 5 phiên của 5 lệnh hậu xâm nhập (script mở mỗi lệnh một
+phiên). Đối chiếu được bằng cổng nguồn giữa `auth.log` và `alerts_full.json`.
 
 ## Đọc chuỗi cảnh báo như một analyst
 

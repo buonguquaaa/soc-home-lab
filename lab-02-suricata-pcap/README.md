@@ -105,16 +105,18 @@ Mở `results/summary.md`. Lần chạy đã lưu có **31 cảnh báo**, đủ 
 Bảng "số cổng đích khác nhau" cho thấy `172.22.0.2` chạm **1000 cổng** của `172.22.0.5`, khớp với lệnh
 `nmap -p 1-1000` trong kịch bản. Đây là thứ Wazuh ở lab 01 không thấy được.
 
-Chạy lại có thể lệch vài giây hoặc khác thứ tự dòng, số lượng cảnh báo vẫn giữ nguyên.
+Chạy lại có thể ra 31 đến 33 cảnh báo: Suricata chia gói cho nhiều luồng nên bộ đếm của hai luật có
+`threshold` (1000001, 1000002) dao động nhẹ, sáu luật soi nội dung thì luôn ra 28. Thêm cờ
+`--runmode single` vào lệnh Suricata thì lần nào cũng ra đúng 33.
 
 ### Bước 5. Tự viết thêm luật
 
 Thêm một luật mới vào `rules/local.rules` (dùng SID từ 1000050 trở đi để không trùng), chạy lại bước 3
-và xem nó có nổ không. Ví dụ bắt request tới trang đăng nhập WordPress:
+và xem nó có nổ không. Ví dụ bắt request tới trang đăng nhập WordPress (luật phải nằm trên **một dòng**;
+tách làm hai dòng thì Suricata bỏ qua luật đó mà vẫn chạy tiếp, chỉ báo lỗi trong `suricata.log`):
 
 ```
-alert http any any -> $HOME_NET any (msg:"LAB RECON Do trang dang nhap WordPress"; flow:established,to_server;
-  http.uri; content:"/wp-login.php"; nocase; classtype:attempted-recon; sid:1000050; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB RECON Do trang dang nhap WordPress"; flow:established,to_server; http.uri; content:"/wp-login.php"; nocase; classtype:attempted-recon; sid:1000050; rev:1;)
 ```
 
 ## Một lỗi đã gặp

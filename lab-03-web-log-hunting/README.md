@@ -49,9 +49,12 @@ cd lab-03-web-log-hunting
 awk '{print $1}' data/access.log | sort | uniq -c | sort -rn          # IP nào gửi nhiều nhất
 awk '{print $9}' data/access.log | sort | uniq -c                    # tỉ lệ mã trả về
 grep -i "nikto\|sqlmap\|nmap" data/access.log | wc -l                # công cụ quét
-grep -iE "union|select|script|etc/passwd|jndi" data/access.log       # payload tấn công
+awk '{print $7}' data/access.log | grep -iE "union|select|script|etc/passwd|jndi"   # payload trong URL
 grep '" 200 ' data/access.log                                        # request nào thành công
 ```
+
+Lệnh payload chỉ xét cột URL (`$7`). Tìm trên cả dòng sẽ dính nhầm 8 request của nmap, vì User-Agent của nó
+là "Nmap **Script**ing Engine".
 
 Làm tay trước giúp mình hiểu script sẽ làm gì, và biết khi nào script bỏ sót.
 
